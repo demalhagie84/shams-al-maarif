@@ -1,2 +1,9 @@
 User-agent: *
-Disallow: /
+Disallow: /halqa/
+Disallow: /ihya/
+Disallow: /kit/
+Disallow: /kitab/
+Disallow: /kunuz/
+Disallow: /quran/
+Allow: /
+Sitemap: https://shamsalmaarif.org/sitemap.xml
