@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tonight’s moon | Shams al-Maʿārif</title><meta name="description" content="The moon as it is tonight, the Islamic date, and one good thing this night is known for."><meta name="theme-color" content="#0b1a33">
+<link rel="canonical" href="https://shamsalmaarif.org/moon.html"><meta property="og:title" content="Tonight’s moon"><meta property="og:description" content="The moon as it is tonight, the Islamic date, and one good thing this night is known for."><meta property="og:image" content="https://shamsalmaarif.org/a/lake.jpg">
+<style>@font-face{font-family:Garamond;src:url(a/g4.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Garamond;src:url(a/g5.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Amiri;src:url(a/am.woff2) format("woff2");font-display:swap}
+:root{--night:#0b1a33;--deep:#071224;--smoke:#9db4d6;--moon:#f6ecd6;--lamp:#f3c065;--line:#2a4167;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--night)}
+body{margin:0;color:var(--moon);font:400 1.25rem/1.5 Garamond,Georgia,serif;-webkit-text-size-adjust:100%}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+h1{font-weight:500;font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.top{padding:calc(18px + env(safe-area-inset-top,0px)) clamp(22px,6vw,96px) 0}
+.back{text-decoration:none;padding:8px 0;display:inline-block;color:var(--smoke)}.back:hover{color:var(--lamp)}
+.lnk{color:var(--lamp);text-decoration:underline;text-underline-offset:5px;padding:8px 0;display:inline-block}
+.go{display:inline-block;background:var(--lamp);color:#1b1304;text-decoration:none;font-weight:500;padding:12px 24px 13px;border-radius:3px;line-height:1.2;cursor:pointer}.go:hover{background:#ffd486}
+main{min-height:80vh}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:30px clamp(22px,6vw,96px) calc(40px + env(safe-area-inset-bottom,0px));color:var(--smoke);font-size:1.08rem}
+footer p{max-width:44em}footer p+p{margin-top:.6em}
+.others{padding:26px clamp(22px,6vw,96px) 54px}.others ul{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:8px}.others p{color:var(--smoke)}
+
+body{background:#071224}main{display:grid;justify-items:center;text-align:center;padding:0 24px 30px}
+canvas{width:min(74vw,46vh,400px);aspect-ratio:1;margin:18px 0 6px}h1{font-size:clamp(2.1rem,6.4vw,3.6rem)}.hd{font-size:1.4rem;color:#c3d2ea;margin-top:8px}
+.good{max-width:31em;margin:36px 0 0;font-size:1.35rem;line-height:1.5;text-wrap:pretty}.good b{font-weight:500;color:var(--lamp);display:block;font-size:clamp(1.6rem,4.6vw,2.1rem);line-height:1.2;margin-bottom:10px;text-wrap:balance}
+.next{margin-top:30px;color:#c3d2ea}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body>
+<div class="top"><a class="back" href="./">Back to the front page</a></div>
+<main><canvas id="m" width="800" height="800" role="img"></canvas><h1 id="ph"></h1><p class="hd" id="hd"></p><p class="good" id="g"></p><p class="next" id="nx"></p></main>
+<nav class="others" aria-label="Other pages"><p>When you’re ready for more</p><ul><li><a class="lnk" href="names.html">The 99 Names, by what you need</a></li><li><a class="lnk" href="breath.html">Breathe, and remember</a></li><li><a class="lnk" href="tale.html">A tale for tonight</a></li><li><a class="lnk" href="letters.html">Your name in letters and numbers</a></li></ul></nav>
+<footer><p>In the Islamic calendar a new day begins at sunset, so after six in the evening this page counts the coming day. The date is calculated. Your own moon sighting may differ by a day.</p></footer><script>
+const $=i=>document.getElementById(i),now=new Date(),S=29.530588853,H0=Date.UTC(2000,0,6,18,14);
+/* moon: mean longitude terms with the main corrections, good to well under a day */
+function phase(d){const D=(d-Date.UTC(2000,0,1,12))/864e5,r=Math.PI/180,Ms=(357.529+.98560028*D)*r,Mm=(134.963+13.06499295*D)*r,E=(297.850+12.19074912*D)*r;
+ const e=297.850+12.19074912*D+6.289*Math.sin(Mm)-2.100*Math.sin(Ms)+1.274*Math.sin(2*E-Mm)+.658*Math.sin(2*E)+.214*Math.sin(2*Mm)-.110*Math.sin(E)-.186*0;return((e%360)+360)%360}
+const e=phase(now),lit=(1-Math.cos(e*Math.PI/180))/2;
+const eve=now.getHours()>=18,hij=new Date(now);if(eve)hij.setDate(hij.getDate()+1);
+const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhira','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];
+function H(d){const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d).map(x=>[x.type,x.value]));return{d:+p.day,m:+p.month,y:parseInt(p.year)}}
+const h=H(hij),wd=hij.getDay();
+const nm=e<8||e>352?'New moon':e<82?'Young crescent, growing':e<98?'Half moon, growing':e<172?'Nearly full, growing':e<188?'Full moon':e<262?'Past full, shrinking':e<278?'Half moon, shrinking':'Old crescent, almost gone';
+$('ph').textContent=nm;$('m').setAttribute('aria-label',nm+', '+Math.round(lit*100)+' percent lit');
+$('hd').textContent=`${h.d} ${HM[h.m-1]} ${h.y}. ${Math.round(lit*100)}% of the moon is lit.`;
+function good(){const {d,m}=h;
+ if(m===9)return d>=21&&d%2?['One of the odd nights at the end of Ramadan','The Prophet ﷺ told us to look for the Night of Power in the odd nights of the last ten. Stay up a little longer than you planned.']:d>=21?['The last ten nights','These are the nights to give more than you gave before. Even two quiet rakats count.']:['A night of Ramadan','Break your fast with someone, or for someone. Then read a little Qur’an before you sleep.'];
+ if(m===12&&d===9)return['The Day of Arafah','For those not on Hajj, fasting this day is one of the most loved fasts of the year.'];
+ if(m===12&&d<9)return['The first ten days of Dhul-Hijjah','Good deeds in these days are especially dear to Allah. Add one small one and keep it.'];
+ if(m===1&&(d===9||d===10))return['Ashura is here','Many fast the ninth and tenth of Muharram, remembering the day Allah saved Moses and his people.'];
+ if(m===10&&d===1)return['Eid','Eat, give, forgive, and call someone who’s alone today.'];
+ if(m===10&&d<=29&&d>1)return['Shawwal','Six fasts this month, after Ramadan, are counted like fasting the whole year. They don’t have to be in a row.'];
+ if(wd===5)return[eve?'The night of Friday':'It’s Friday','Send many blessings on the Prophet ﷺ, and read Surah al-Kahf if you can. There’s an hour today when prayers are answered.'];
+ if(d>=13&&d<=15&&m!==12)return['The white days','The moon is at its brightest. The Prophet ﷺ used to encourage fasting the thirteenth, fourteenth and fifteenth of each month.'];
+ if(d<=2)return['A new month','When you see the thin new moon, ask Allah to bring it in with safety, faith and peace. Then choose one thing to do better this month.'];
+ if(m===8)return['Shaban','This is the month the Prophet ﷺ fasted in more than any other outside Ramadan. It’s a good time to start warming up.'];
+ if(wd===1||wd===4)return[(eve?'Tonight begins ':'It’s ')+(wd===1?'Monday':'Thursday'),'The Prophet ﷺ liked to fast on Mondays and Thursdays. If you can’t fast, give up one small thing today for Allah.'];
+ return lit>.5?['A bright night','Step outside for a minute and look up. Say Subhan Allah for each thing you can see that you didn’t make.']:['A dark night','Dark nights are good for quiet prayer. Before you sleep, ask forgiveness for one thing by name, and let it go.']}
+const g=good(),b=document.createElement('b');b.textContent=g[0];$('g').append(b,g[1]);
+let n=0;const t=new Date(hij);while(n<360){const q=H(t);if(q.m===9&&q.d===1)break;t.setDate(t.getDate()+1);n++}
+$('nx').textContent=h.m===9?'':n===1?'Ramadan is expected to begin tomorrow.':`Ramadan is expected in ${n} days.`;
+/* draw */
+const c=$('m'),x=c.getContext('2d'),R=300,W=800,im=x.createImageData(W,W),a=e*Math.PI/180,sx=Math.sin(a),sz=-Math.cos(a);
+const cr=[];let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<150;i++){const u=rnd()*2-1,v=rnd()*6.283,q=Math.sqrt(1-u*u);cr.push([q*Math.cos(v),u,q*Math.sin(v),.02+rnd()**3*.13])}const mr=[[-.35,-.4,.32],[.18,-.42,.2],[.38,-.12,.24],[-.52,.02,.34],[-.2,.42,.22],[.58,.12,.14],[.52,-.42,.12]];
+for(let j=0;j<W;j++)for(let i=0;i<W;i++){const X=(i-400)/R,Y=(j-400)/R,r=X*X+Y*Y,k=(j*W+i)*4;if(r<1.004){const Z=Math.sqrt(Math.max(0,1-r));let al=.86;for(const[p,q,s]of mr){const d=Math.hypot(X-p,(Y-q)*1.1)/s;if(d<1.25)al-=.24*Math.max(0,Math.min(1,(1.25-d)*1.7))}
+ for(const[p,q,z,s]of cr){if(z<.05)continue;const d=Math.hypot(X-p,Y-q,Z-z)/s;if(d<1.2)al+=d<.8?-.035:d<1?.035:.012}
+ al+=.018*Math.sin(X*9+Y*5+2*Math.sin(Y*7))*Math.sin(Y*11-X*4);const l=Math.max(0,X*sx+Z*sz),s=Math.pow(l,.62)*al*1.12+.022,ed=Math.min(1,(1.004-r)*160);im.data[k]=255*Math.min(1,s*1.0);im.data[k+1]=255*Math.min(1,s*.955);im.data[k+2]=255*Math.min(1,s*.86+.012);im.data[k+3]=255*ed}}
+const o=document.createElement('canvas');o.width=o.height=W;o.getContext('2d').putImageData(im,0,0);const gl=x.createRadialGradient(400,400,R*.9,400,400,400);gl.addColorStop(0,`rgba(255,238,200,${.34*lit})`);gl.addColorStop(1,'rgba(255,238,200,0)');x.fillStyle=gl;x.fillRect(0,0,W,W);x.drawImage(o,0,0);
+</script></body></html>

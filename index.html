@@ -65,6 +65,7 @@ h2{font-weight:500;font-size:clamp(2rem,4.6vw,3rem);line-height:1.12;text-wrap:b
 .study .d{max-width:34em}
 .study .d p+p{margin-top:1em}
 .study .d .all{margin-top:26px}
+.rooms a{display:block;text-decoration:none;padding:17px 0;border-top:1px solid var(--line)}.rooms li:last-child a{border-bottom:1px solid var(--line)}.rooms b{display:block;font-weight:500;font-size:1.5rem;line-height:1.2}.rooms span{color:var(--smoke)}.rooms a:hover b{color:var(--lamp)}
 footer{background:var(--deep);border-top:1px solid var(--line);padding:30px clamp(22px,6vw,96px) calc(40px + env(safe-area-inset-bottom,0px));color:var(--smoke);font-size:1.08rem;max-width:none}
 footer p{max-width:44em}footer p+p{margin-top:.6em}
 
@@ -158,7 +159,7 @@ dialog::backdrop{background:var(--deep)}
 <li><a href="https://www.youtube.com/shorts/NvKGOCRQinc"><img src="a/s-near.jpg" alt="" width="540" height="960" loading="lazy"><span>If Allah feels far tonight</span></a></li>
 <li><a href="https://www.youtube.com/shorts/gqSdVt3pgBw"><img src="a/s-ashamed.jpg" alt="" width="540" height="960" loading="lazy"><span>If you feel too ashamed to face Allah</span></a></li>
   </ul>
-  <a class="all" href="https://www.youtube.com/@SteadyNoor?sub_confirmation=1">Subscribe to Steady Noor for new ones</a>
+  <a class="all" href="https://www.youtube.com/@SteadyNoor">More on Steady Noor</a>
 </section>
 
 <section class="books">
@@ -176,12 +177,14 @@ dialog::backdrop{background:var(--deep)}
 </section>
 
 <section class="study">
-  <h2>For those who want to study</h2>
-  <div class="d">
-    <p>Behind this page is the Ḥikma, a library for students of the inner sciences. You can read the Qur’an with its classical commentaries, look up the Names, follow the hours and the moon, and open the old books of prayers and number squares.</p>
-    <p>It’s large, and it was made for patient people. Start with “Learn.”</p>
-    <a class="all" href="engine.html">Open the Ḥikma library</a>
-  </div>
+  <h2>Quiet pages to come back to</h2>
+  <ul class="rooms">
+    <li><a href="names.html"><b>The 99 Names, by what you need</b><span>Touch what you’re carrying, and find the Name to call on.</span></a></li>
+    <li><a href="breath.html"><b>Breathe, and remember</b><span>Three minutes with a flower of light.</span></a></li>
+    <li><a href="tale.html"><b>A tale for tonight</b><span>One old Sufi story before you sleep.</span></a></li>
+    <li><a href="moon.html"><b>Tonight’s moon</b><span>The moon, the date, and what this night is good for.</span></a></li>
+    <li><a href="letters.html"><b>Your name in letters and numbers</b><span>See the number inside each letter of your name.</span></a></li>
+  </ul>
 </section>
 </main>
 <footer>
@@ -230,7 +233,6 @@ if(R.some(x=>x.id===location.hash.slice(1)))open_(location.hash.slice(1));
 const vid=document.querySelector('.listen video');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>e[0].isIntersecting?vid.play().catch(()=>{}):vid.pause(),{threshold:.15}).observe(vid);
 // links made for the old front page still open the library
-if(/^#(day|learn|read|forge|ref|ask)(\/|$)/.test(location.hash))location.replace('engine.html'+location.hash);
 </script>
 </body>
 </html>
